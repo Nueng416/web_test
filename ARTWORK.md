@@ -1,0 +1,20 @@
+# Melo artwork
+
+Built-in ImageGen prompts for the three sample assets. The website uses WebP copies.
+
+## assets/hero.webp
+
+Use case: ads-marketing
+Asset type: One seamless full bleed panoramic website hero background image for Melo clean drinking water delivery. Premium polished 3D CGI beverage advertising, almost photoreal. Landscape, very wide 2:1 aspect ratio. This is ONLY the art, no website UI.
+Composition is crucial: The LEFT HALF (x=0% through x=50%) is EMPTY negative space of very pale, luminous ice-blue sky gradient fading almost white toward horizon, ready to place dark text onto later. On the RIGHT at x=73% sits the one large hero object, a beautiful, realistic, transparent vivid aqua blue full 20 liter water dispenser refill jug, tilted dynamically 11 degrees clockwise (cap to right of base), floating just above a sparkling water splash. Keep the entire jug visible including the cap, top of cap at y=14%, bottom edge at y=87%, center x=73%, width roughly 23% of frame. Dramatic clean sculptural silhouette. Classic big round cylindrical 5-gallon blue water cooler jug with broad rounded domed shoulders, a short bottle neck with a vivid cobalt blue sealed screw cap, molded thick rounded horizontal ribs in clear blue plastic above and below the label, sparkling ice-cold condensation beads, natural crisp white studio reflections and luminous blue refraction showing the water inside. NO handle. Wrapped around the middle a beautifully minimal professional WHITE label, with just the brand name "Melo" spelled exactly M e l o in very large bold rounded blue modern sans serif, tiny "20L" centered below it, subtle pale sky-blue layered wave graphics around the bottom edge of label. No other text.
+Bright high-key soft sky blue background, almost white on left, more saturated airy pastel sky blue on right, with a few delicate fluffy white sunlit clouds low on the right behind the bottle. Several individually sparkling clear droplets of different sizes frozen midair around the bottle. A crisp translucent splash of water arcs up from the lower right and curls around the base, liquid ribbons with little flying drops, dynamic and beautifully detailed. At the very bottom across the width a low shallow surface of clean pale blue water with silky sunlit ripples. Water stays in the bottom 10% on left side, only splashes high on right, keep bottle label completely clear. No text on left, no typography except on the bottle, no badges, no UI, no people, no other objects or scenery. Art directed premium and minimal, never busy.
+
+## assets/truck-luang-prabang.webp
+
+Built-in ImageGen edit of the original Melo truck illustration.
+
+Use case: precise-object-edit. Use this image as the edit target. Preserve the exact polished 3D Melo mini-truck, all lettering, two 20L bottles, bright sunny lighting, frangipani trees, foreground, square composition and framing. Change ONLY the background setting to Luang Prabang in northern Laos. Replace the entire arch and city scenery beyond the truck with a gently defocused Luang Prabang old town street with traditional two-story white houses with wooden balconies, warm terracotta tiled roofs, lush vegetation and forested mountain ridges against the blue sky in the distance. No arch, no new text, no people.
+
+## assets/faces.webp
+
+Use case: photorealistic-natural. A square 2 by 2 grid sheet of FOUR SQUARE photographic close-up headshots of different smiling Lao adults for customer avatars on a website mockup. Each occupies exactly one quadrant. No margins or gaps or borders. Faces fully visible, centered in each square, natural casual profile pictures, realistic skin, beautifully sunlit and slightly blurry backgrounds, candid and friendly. Top left a woman aged 28 with long dark hair on a warm cream background, top right a short haired man aged 33 wearing a light blue shirt on a light blue background, bottom left a stylish woman aged 38 with shoulder length black hair in an outdoor cafe with greenery, bottom right a middle aged man with black frame glasses and a navy shirt on pale beige. No text, no graphics, no circles.

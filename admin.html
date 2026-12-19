@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Melo · ຄຳສັ່ງຊື້</title>
+  <link rel="icon" href="/assets/melo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/pricing.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="/" class="logo"><img src="/assets/melo.svg" alt="">Melo</a>
+    <div class="actions">
+      <button id="switch" data-en="ພາສາລາວ">English</button>
+      <button id="logout" hidden data-en="Sign out">ອອກຈາກລະບົບ</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <form id="login" class="panel">
+      <img src="/assets/melo.svg" width="48" alt="">
+      <h1 data-en="Manage deliveries">ຈັດການການຈັດສົ່ງ</h1>
+      <p data-en="Luang Prabang · Staff only">ຫຼວງພະບາງ · ສຳລັບພະນັກງານ</p>
+      <label><span data-en="Store access code">ລະຫັດຮ້ານ</span>
+        <input type="password" required name="code" autocomplete="current-password" maxlength="120">
+      </label>
+      <button class="btn primary" data-en="Sign in">ເຂົ້າສູ່ລະບົບ</button>
+      <p data-en="On the server computer, open .melo/admin-code.txt in your user folder.">ເປີດໄຟລ໌ .melo/admin-code.txt ໃນໂຟນເດີຜູ້ໃຊ້ຂອງເຄື່ອງທີ່ເປີດເຊີບເວີ.</p>
+    </form>
+    <p id="message" role="status"></p>
+    <section id="board" hidden>
+      <div class="line">
+        <h1 data-en="Delivery orders">ລາຍການຈັດສົ່ງ</h1>
+        <button id="refresh" class="btn secondary small" data-en="Refresh">ໂຫຼດຄືນ</button>
+      </div>
+      <p data-en="Luang Prabang · Check the village before confirming. Updates every 15 seconds.">ຫຼວງພະບາງ · ກວດສອບຊື່ບ້ານກ່ອນຢືນຢັນ. ອັບເດດທຸກ 15 ວິນາທີ.</p>
+      <div class="filters">
+        <label><span data-en="Search orders">ຄົ້ນຫາ</span><input id="search" type="search"></label>
+        <label><span data-en="Requested date">ມື້ທີ່ລູກຄ້າເລືອກ</span><input id="day" type="date"></label>
+        <label><span data-en="Order status">ສະຖານະ</span><select id="filter"></select></label>
+        <button id="clear" data-en="Clear filters">ລ້າງຕົວກອງ</button>
+      </div>
+      <div id="summary"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <template id="card">
+    <article class="panel">
+      <div class="line"><strong class="id"></strong><span class="state"></span></div>
+      <h2></h2>
+      <p class="items"></p>
+      <p class="place"></p>
+      <p class="address"></p>
+      <div class="contact"><a class="phone"></a><a class="map" rel="noopener noreferrer" target="_blank"></a></div>
+      <div class="control"><select></select><button class="btn primary small"></button></div>
+    </article>
+  </template>
+</body>
+</html>

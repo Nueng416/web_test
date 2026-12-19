@@ -1,0 +1,46 @@
+[hidden]{display:none!important}
+body{background:#f2f8ff}
+.wrap{max-width:1140px}
+main{padding-block:38px 65px}
+h1,html[lang=lo] h1{font-size:clamp(25px,3vw,38px);margin:0;line-height:1.45}
+h2{font-size:23px;margin:15px 0 6px;letter-spacing:-.02em}
+.panel{background:white;padding:26px;border-radius:21px;border:1px solid #daebfa;box-shadow:0 8px 30px #16518409}
+#login{max-width:425px;margin:7vh auto 0;padding:36px}
+#login h1{font-size:29px;margin:12px 0 6px}
+#login label{margin:25px 0 18px}
+#login button{width:100%}
+#login p:last-child{margin-top:17px;font-size:14px}
+#message:not(:empty){padding:12px 15px;border-radius:12px;background:#d9edff;margin:14px auto;font-weight:600;text-align:center;position:sticky;top:var(--bar);z-index:2}
+#message.problem{color:#92221b;background:#ffeeea}
+.actions button,#clear,.contact a{color:#0061cd;font-weight:700}
+.line,.control,.contact,.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.filters{margin:16px 0 23px;align-items:end}
+.filters label{flex:1;min-width:165px}
+.filters label:first-child{flex:1.5;min-width:220px}
+#clear{padding:10px}
+select{display:block;color:var(--ink);background:white;font:500 16px DM,Lao,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid #cad9ec;min-height:45px;width:100%;margin-top:4px}
+#summary{font-weight:650;margin:12px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}
+article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.state{background:var(--mist);color:#0063c5;padding:5px 13px;border-radius:20px;font-size:14px;font-weight:650}
+[data-status=pending] .state{color:#824500;background:#fff1cd}
+[data-status=delivered] .state{color:#06623c;background:#def9ec}
+[data-status=outside] .state,[data-status=cancelled] .state{color:#92221b;background:#ffefee}
+.items{font-size:16px;font-weight:650;color:#065bb5}
+.place{margin-top:14px;color:var(--ink);font-weight:700}
+.address{white-space:pre-line;margin:3px 0 18px}
+.contact{justify-content:flex-start;gap:18px;margin-top:auto}
+.contact a{text-decoration:underline;text-underline-offset:4px}
+.control{border-top:1px solid var(--edge);margin-top:18px;padding-top:17px;flex-wrap:nowrap}
+.control select{flex:1;min-width:0;margin:0}
+@media(max-width:600px){
+  .panel,#login{padding:19px}
+  .filters label{min-width:130px}
+  .filters label:first-child{min-width:100%}
+  .filters{gap:6px}
+  .control{flex-wrap:wrap}
+  .control select{min-width:160px}
+  .control button{flex-grow:1}
+  main{padding-top:24px}
+  .actions{font-size:14px}
+}

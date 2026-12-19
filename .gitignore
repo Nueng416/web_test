@@ -1,0 +1,22 @@
+# Order data, local access code, and server configuration
+.melo/
+admin-code.txt
+*.sqlite*
+*.db
+.env
+.env.*
+!.env.example
+
+# Local archives, previews, and unused source renders
+/*.zip
+/language-menu.png
+/Melo-Lao.jpg
+/assets/hero.png
+/assets/faces.png
+/assets/truck.png
+/assets/truck.webp
+
+node_modules/
+*.log
+Thumbs.db
+.DS_Store

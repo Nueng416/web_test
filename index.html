@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melo — 20L water delivery in Luang Prabang</title>
+  <meta name="description" content="Order purified drinking water for your home or office in Luang Prabang. Choose your delivery day and return empty 20L bottles at your door.">
+  <link rel="icon" href="assets/melo.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pricing.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l1.3 12A2 2 0 0 1 18.4 21H5.6a2 2 0 0 1-1.9-2L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="water" viewBox="0 0 32 32"><path d="M15 4C10 11 5 16 5 21a10 10 0 0 0 20 0c0-2-1-4-2-6M15 4l3.5 5M10 21a5 5 0 0 0 5 5"/><path d="m25 2 1.4 4.5L31 8l-4.6 1.5L25 14l-1.5-4.5L19 8l4.5-1.5Z"/></symbol>
+    <symbol id="truck" viewBox="0 0 32 32"><path d="M4 9V7h15v16H12m-7 0H3v-5m16-7h6l5 7v5h-2m-7 0h-2M1 12h9m-7 3h4m16-4v7h7"/><circle cx="8.5" cy="24" r="3.3"/><circle cx="24.5" cy="24" r="3.3"/></symbol>
+    <symbol id="bottle" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="4" rx="1"/><path d="M13 6v2c0 2-6.5 2-6.5 7v12c0 2 1 3 3 3h13c2 0 3-1 3-3V15c0-5-6.5-5-6.5-7V6M7 15h18M7 26h18"/><path d="M18.5 21.5a2.5 2.5 0 1 1-5 0c0-1 2.5-4 2.5-4s2.5 3 2.5 4Z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 32 32"><path d="M6 26C2 19 4 10 13 8c6-1 11-1 15-5 1 16-3 27-18 24M3 30c4-6 10-10 17-15"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#home" aria-label="Melo"><img src="assets/melo.svg" alt="">Melo</a>
+      <nav id="nav">
+        <a href="#home" data-lo="ໜ້າຫຼັກ" aria-current="location">Home</a>
+        <a href="#why" data-lo="ເປັນຫຍັງຕ້ອງ Melo">Why Melo</a>
+        <a href="#how" data-lo="ວິທີສັ່ງຊື້">How it works</a>
+        <a href="#pricing" data-lo="ລາຄາ">Pricing</a>
+        <a href="#faq" data-lo="ຄຳຖາມທີ່ພົບເລື້ອຍ">FAQ</a>
+      </nav>
+      <div class="actions">
+        <div class="language">
+          <button id="lang" aria-expanded="false" aria-controls="languages" aria-label="Language / ພາສາ">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+            <span data-lo="ລາວ">EN</span>
+            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="languages" hidden>
+            <button lang="en" aria-pressed="true">English</button>
+            <button lang="lo" aria-pressed="false">ພາສາລາວ</button>
+          </div>
+        </div>
+        <button class="btn primary small" data-order="1"><svg><use href="#bag"/></svg><span data-lo="ສັ່ງຊື້ເລີຍ">Order now</span></button>
+        <button id="menu" aria-label="Menu / ເມນູ" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <div class="location"><svg><use href="#pin"/></svg><span data-lo="ຫຼວງພະບາງ · ສະເພາະບາງເຂດ">Luang Prabang · Selected areas</span></div>
+          <h1><span data-lo="ນ້ຳດື່ມບໍລິສຸດ">Pure water.</span> <strong data-lo="ສົ່ງເຖິງບ້ານ">Delivered.</strong></h1>
+          <p data-lo="ນ້ຳດື່ມສະອາດ ໃນຖັງ 20 ລິດທີ່ໃຊ້ຄືນໄດ້ ສົ່ງກົງເຖິງບ້ານ ຫຼື ຫ້ອງການຂອງທ່ານ.">Fresh, purified water in reusable 20L bottles, delivered straight to your home or office.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-order="1"><span data-lo="ສັ່ງນ້ຳດື່ມ">Order water</span><svg><use href="#arrow"/></svg></button>
+            <a class="btn secondary" href="#how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke="none" fill="currentColor" d="M9.5 7.6v8.8l7-4.4Z"/></svg><span data-lo="ວິທີສັ່ງຊື້">How it works</span></a>
+          </div>
+          <a class="trust" href="#reviews">
+            <div class="faces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div><div class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.9/5</div><span data-lo="ລູກຄ້າກວ່າ 1,200 ຄົນໄວ້ວາງໃຈ">Trusted by 1,200+ customers</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap" id="why">
+      <div><i><svg><use href="#water"/></svg></i><div><h3 data-lo="ນ້ຳດື່ມບໍລິສຸດ">Purified water</h3><p data-lo="ຜ່ານການກອງຫຼາຍຂັ້ນຕອນ">Multi-stage filtration</p></div></div>
+      <div><i><svg><use href="#truck"/></svg></i><div><h3 data-lo="ຈັດສົ່ງຟຣີ">Free delivery</h3><p data-lo="ສະເພາະບາງເຂດ">Selected areas only</p></div></div>
+      <div><i><svg><use href="#bottle"/></svg></i><div><h3 data-lo="ຖັງ 20 ລິດ">20L bottles</h3><p data-lo="ສຳລັບບ້ານ ແລະ ຫ້ອງການ">For home &amp; office</p></div></div>
+      <div><i><svg><use href="#leaf"/></svg></i><div><h3 data-lo="ເປັນມິດຕໍ່ໂລກ">Eco-friendly</h3><p data-lo="ສົ່ງຄືນ ແລະ ໃຊ້ຊ້ຳ">Return &amp; reuse</p></div></div>
+    </section>
+
+    <section class="benefits wrap block reveal">
+      <img src="assets/truck-luang-prabang.webp" width="640" height="640" alt="Melo water delivery truck in Luang Prabang" data-alt="ລົດສົ່ງນ້ຳ Melo ໃນຫຼວງພະບາງ" loading="lazy">
+      <div>
+        <div class="kicker" data-lo="ເປັນຫຍັງຕ້ອງ Melo">Why Melo</div>
+        <h2 data-lo="ໃຫ້ພວກເຮົາຍົກຖັງນ້ຳແທນທ່ານ">Leave the heavy lifting to us.</h2>
+        <p data-lo="ເລືອກມື້ທີ່ທ່ານສະດວກ. ທີມງານ Melo ຈະສົ່ງນ້ຳຖັງໃໝ່ ແລະ ຮັບຖັງເປົ່າຄືນໃນຄັ້ງດຽວ.">Pick a day that suits you. Our local team brings fresh bottles to your door and takes your empties away in the same visit.</p>
+        <ul class="checks">
+          <li data-lo="ສັ່ງໄດ້ຕັ້ງແຕ່ 1 ຖັງ ໂດຍບໍ່ຕ້ອງສະໝັກສະມາຊິກ">Order as little as one bottle, with no subscription</li>
+          <li data-lo="ປະຢັດຫຼາຍຂຶ້ນເມື່ອສັ່ງຫຼາຍຖັງ">Save per bottle when you order more</li>
+          <li data-lo="ຈ່າຍເງິນສົດເມື່ອໄດ້ຮັບນ້ຳ">Pay in cash when your water arrives</li>
+        </ul>
+        <a class="link" href="#pricing"><span data-lo="ເບິ່ງລາຄາ">See pricing</span><svg><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section id="how" class="tint">
+      <div class="wrap block center reveal">
+        <div class="kicker" data-lo="ວິທີສັ່ງຊື້">How it works</div>
+        <h2 data-lo="ສັ່ງນ້ຳດື່ມໃນ 3 ຂັ້ນຕອນ">Three steps to fresh water</h2>
+        <div class="grid steps">
+          <article><i><svg><use href="#bag"/></svg></i><h3 data-lo="ເລືອກຈຳນວນຖັງ">Choose your bottles</h3><p data-lo="ເລືອກຈຳນວນຖັງ 20 ລິດທີ່ຕ້ອງການ ແລ້ວເບິ່ງຍອດລວມໄດ້ທັນທີ.">Select how many 20L bottles you need and see your total right away.</p></article>
+          <article><i><svg><use href="#calendar"/></svg></i><h3 data-lo="ເລືອກມື້ຈັດສົ່ງ">Pick a delivery day</h3><p data-lo="ລະບຸຊື່ບ້ານ, ຈຸດສັງເກດ ແລະ ມື້ທີ່ສະດວກ. ຮ້ານຈະກວດສອບເຂດກ່ອນຢືນຢັນ.">Add your village, landmark and preferred date. We’ll check your area before confirming.</p></article>
+          <article><i><svg><use href="#truck"/></svg></i><h3 data-lo="ຮັບນ້ຳເຖິງປະຕູ">Meet us at your door</h3><p data-lo="ຮັບນ້ຳດື່ມ, ຈ່າຍເງິນສົດ ແລະ ສົ່ງຖັງເປົ່າ Melo ຄືນ.">Receive your water, pay in cash and hand back any empty Melo bottles.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="wrap block center reveal">
+      <div class="kicker" data-lo="ສຽງຈາກລູກຄ້າ">Customer reviews</div>
+      <h2 data-lo="ຄົນຫຼວງພະບາງເວົ້າເຖິງ Melo">What Luang Prabang says about Melo</h2>
+      <div class="grid reviews">
+        <article><span class="stars">★★★★★</span><blockquote data-lo="“ແຕ່ກ່ອນຂ້ອຍຕ້ອງຍົກຖັງນ້ຳເອງທຸກອາທິດ. ດຽວນີ້ພຽງແຕ່ເອົາຖັງເປົ່າໄວ້ໜ້າປະຕູ.”">“I used to carry our water home every weekend. Now I just leave the empties by the front door.”</blockquote><b><i class="face"></i><span data-lo="ມະນີວັນ ພ.">Manivanh P.</span></b></article>
+        <article><span class="stars">★★★★★</span><blockquote data-lo="“ພວກເຮົາສັ່ງ 5 ຖັງສຳລັບຫ້ອງການໃນວັນຈັນ. ເຫັນລາຄາກ່ອນສັ່ງ ເຮັດໃຫ້ຈັດງົບໄດ້ງ່າຍ.”">“We get five bottles for the office on Mondays. Seeing the price up front makes it easy to budget.”</blockquote><b><i class="face"></i><span data-lo="ສົມສັກ ວ.">Somsak V.</span></b></article>
+        <article><span class="stars">★★★★★</span><blockquote data-lo="“ມີແຂກມາຢາມ ນ້ຳຈຶ່ງໝົດໄວ. ຂ້ອຍສັ່ງເພີ່ມ 2 ຖັງຕອນແລງ ແລະ ໄດ້ຮັບໃນມື້ຕໍ່ມາ.”">“We ran low while family was visiting. I ordered two extra bottles that evening and they arrived the next day.”</blockquote><b><i class="face"></i><span data-lo="ນ້ອຍ ສ.">Noy S.</span></b></article>
+      </div>
+    </section>
+
+    <section class="tint" id="pricing">
+      <div class="wrap block center reveal">
+        <div class="kicker" data-lo="ລາຄາ">Pricing</div>
+        <h2 data-lo="ສັ່ງຫຼາຍ ປະຢັດຫຼາຍ">More bottles, better value</h2>
+        <p data-lo="ລາຄາຕົວຢ່າງຕໍ່ຖັງ 20 ລິດ ລວມຄ່າຈັດສົ່ງພາຍໃນຫຼວງພະບາງ.">Sample prices per 20L bottle, including delivery in Luang Prabang.</p>
+        <div class="grid prices">
+          <article><h3 data-lo="1–2 ຖັງ">1–2 bottles</h3><strong></strong><p data-lo="ຕໍ່ຖັງ 20 ລິດ">per 20L bottle</p><button class="btn secondary" data-order="1" data-lo="ສັ່ງ 1 ຖັງ">Order 1 bottle</button></article>
+          <article><small data-lo="ຍອດນິຍົມ">Most popular</small><h3 data-lo="3–4 ຖັງ">3–4 bottles</h3><strong></strong><p data-lo="ຕໍ່ຖັງ 20 ລິດ">per 20L bottle</p><button class="btn primary" data-order="3" data-lo="ສັ່ງ 3 ຖັງ">Order 3 bottles</button></article>
+          <article><h3 data-lo="5 ຖັງຂຶ້ນໄປ">5+ bottles</h3><strong></strong><p data-lo="ຕໍ່ຖັງ 20 ລິດ">per 20L bottle</p><button class="btn secondary" data-order="5" data-lo="ສັ່ງ 5 ຖັງ">Order 5 bottles</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap block reveal">
+      <div class="kicker">FAQ</div>
+      <h2 data-lo="ຄຳຖາມທີ່ພົບເລື້ອຍ">Frequently asked questions</h2>
+      <details><summary data-lo="Melo ຈັດສົ່ງຢູ່ໃສແດ່?">Where does Melo deliver?</summary><p data-lo="ສົ່ງສະເພາະບາງບ້ານໃນຫຼວງພະບາງ. ກະລຸນາລະບຸຊື່ບ້ານ ແລະ ຈຸດສັງເກດ. ສາມາດແນບພິກັດໄດ້. ຮ້ານຈະກວດສອບທີ່ຢູ່ກ່ອນຢືນຢັນການສົ່ງ.">We deliver only to selected villages in Luang Prabang. Include your village and a nearby landmark. You can also share a map pin. We check each address before confirming delivery.</p></details>
+      <details><summary data-lo="ສາມາດຮັບນ້ຳໄດ້ໄວສຸດເມື່ອໃດ?">How soon can I get my water?</summary><p data-lo="ເລືອກມື້ສົ່ງໄດ້ຕັ້ງແຕ່ມື້ອື່ນ ຈົນເຖິງ 30 ມື້ລ່ວງໜ້າ.">You can request delivery from tomorrow up to 30 days ahead.</p></details>
+      <details><summary data-lo="ຕ້ອງມີຖັງເປົ່າເພື່ອແລກບໍ?">Do I need an empty bottle to order?</summary><p data-lo="ບໍ່ຈຳເປັນ. ສັ່ງຄັ້ງທຳອິດໄດ້ເລີຍ ແລະ ສົ່ງຖັງເປົ່າ Melo ຄືນໃນຄັ້ງຕໍ່ໄປ.">No. You can start with a fresh bottle and return your empty Melo bottles on your next delivery.</p></details>
+      <details><summary data-lo="ຈ່າຍເງິນແນວໃດ?">How do I pay?</summary><p data-lo="ຈ່າຍເງິນສົດເປັນເງິນກີບໃຫ້ພະນັກງານສົ່ງນ້ຳເມື່ອໄດ້ຮັບສິນຄ້າ. ບໍ່ມີຄ່າສົ່ງເພີ່ມ.">Pay your driver in cash in Lao kip when you receive your order. Delivery is included in the price.</p></details>
+    </section>
+    <section class="cta center">
+      <div class="wrap reveal">
+        <h2 data-lo="ພ້ອມສັ່ງນ້ຳດື່ມແລ້ວບໍ?">Ready for a refill?</h2>
+        <button class="btn" data-order="1"><span data-lo="ສັ່ງນ້ຳດື່ມ">Order water</span><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="logo" href="#home"><img src="assets/melo.svg" alt="">Melo</a>
+    <div class="links"><a href="#why" data-lo="ເປັນຫຍັງຕ້ອງ Melo">Why Melo</a><a href="#how" data-lo="ວິທີສັ່ງຊື້">How it works</a><a href="#reviews" data-lo="ຄຳເຫັນ">Reviews</a><a href="#pricing" data-lo="ລາຄາ">Pricing</a><a href="#faq">FAQ</a></div>
+    <small>© Melo · <span data-lo="ຫຼວງພະບາງ, ລາວ">Luang Prabang, Laos</span></small>
+    <p data-lo="ເວັບໄຊສາທິດ. ລາຄາ, ບໍລິການ, ຄະແນນ ແລະ ຄຳເຫັນເປັນຂໍ້ມູນຕົວຢ່າງ.">Demo site. Prices, service details, ratings and reviews are examples.</p>
+  </footer>
+
+  <dialog aria-labelledby="order-title">
+    <button class="close" aria-label="Close / ປິດ"><svg><use href="#cross"/></svg></button>
+    <h2 id="order-title" data-lo="ສັ່ງນ້ຳດື່ມ Melo">Order Melo water</h2>
+    <form>
+      <p id="mode"></p>
+      <div class="product">
+        <div><b data-lo="ນ້ຳດື່ມ Melo 20 ລິດ">Melo water · 20L</b><p id="unit"></p></div>
+        <div class="qty">
+          <button type="button" aria-label="Remove one / ຫຼຸດ">−</button>
+          <output id="quantity">1</output>
+          <button type="button" aria-label="Add one / ເພີ່ມ">+</button>
+        </div>
+      </div>
+      <label><span data-lo="ຊື່ຜູ້ຮັບ">Full name</span><input name="customer" autocomplete="name" required maxlength="80" autofocus></label>
+      <label><span data-lo="ເບີໂທລະສັບ">Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="020 1234 5678" required maxlength="24"></label>
+      <label><span data-lo="ຊື່ບ້ານ ຫຼື ເຂດໃນຫຼວງພະບາງ">Village or area in Luang Prabang</span><input name="village" required maxlength="100" autocomplete="address-level3"></label>
+      <p class="area-note" data-lo="ສົ່ງສະເພາະບາງເຂດ. ຮ້ານຈະກວດສອບພື້ນທີ່ກ່ອນຢືນຢັນ.">Selected areas only. Melo will check your address before confirming.</p>
+      <label><span data-lo="ເຮືອນເລກທີ ແລະ ຈຸດສັງເກດ">House and nearby landmark</span><textarea name="address" rows="2" autocomplete="street-address" required maxlength="400" placeholder="House number, street, gate or landmark" data-placeholder="ເຮືອນເລກທີ, ຖະໜົນ, ປະຕູ ຫຼື ຈຸດສັງເກດ"></textarea></label>
+      <label><span data-lo="ລິ້ງ Google Maps ຫຼື ພິກັດ (ຖ້າມີ)">Google Maps link or coordinates (optional)</span><input name="location" type="text" maxlength="1500" placeholder="https://maps.app.goo.gl/…" autocomplete="off"></label>
+      <div class="pin-actions">
+        <button type="button" id="locate"><svg><use href="#pin"/></svg><span data-lo="ໃຊ້ຕຳແໜ່ງປັດຈຸບັນ">Use my location</span></button>
+        <a id="preview-pin" target="_blank" rel="noreferrer" hidden data-lo="ເບິ່ງແຜນທີ່">View map</a>
+      </div>
+      <p id="pin-note" role="status" data-lo="ໃຊ້ຕຳແໜ່ງປັດຈຸບັນສະເພາະເມື່ອຢູ່ຈຸດຮັບນ້ຳ.">Only use your current location if you are at the delivery address.</p>
+      <label><span data-lo="ມື້ທີ່ຢາກໃຫ້ຈັດສົ່ງ">Requested delivery date</span><input type="date" name="delivery" required></label>
+      <div class="total"><span data-lo="ຍອດຈ່າຍເມື່ອຮັບນ້ຳ">Total · Cash on delivery</span><b id="total" aria-live="polite"></b></div>
+      <p id="error" role="alert"></p>
+      <button class="btn primary" type="submit" data-lo="ສົ່ງຄຳຂໍຈັດສົ່ງ">Request delivery</button>
+    </form>
+    <div id="receipt" hidden class="center">
+      <i><svg><use href="#check"/></svg></i>
+      <h3></h3><p></p><b></b>
+      <button class="btn primary" data-lo="ສຳເລັດ">Done</button>
+    </div>
+  </dialog>
+</body>
+</html>
