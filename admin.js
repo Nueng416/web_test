@@ -19,13 +19,26 @@ let orders = [];
 let stages = {};
 let busy = false;
 let generation = 0;
+let savedTimer;
 const t = (en,lo) => lang === 'lo' ? lo : en;
 function message(text='',problem=false) {
+  clearTimeout(savedTimer);
   $('#message').textContent = text;
   $('#message').classList.toggle('problem',problem);
 }
+function savedMessage() {
+  message(t('Status saved.','ບັນທຶກສະຖານະແລ້ວ.'));
+  const mark = document.createElement('i');
+  mark.className = 'success-mark';
+  mark.setAttribute('aria-hidden','true');
+  $('#message').prepend(mark);
+  savedTimer = setTimeout(() => message(),3500);
+}
 function translate() {
   document.documentElement.lang = lang;
+  document.querySelectorAll('.languages button').forEach(button => {
+    button.setAttribute('aria-pressed',button.lang === lang);
+  });
   document.title = t('Melo · Delivery orders','Melo · ລາຍການຈັດສົ່ງ');
   document.querySelectorAll('[data-en]').forEach(el => {
     el.dataset.lo ??= el.textContent;
@@ -73,7 +86,7 @@ function render() {
     save.textContent = t('Save','ບັນທຶກ');
     save.disabled = true;
     select.onchange = () => save.disabled = select.value === o.status;
-    save.onclick = () => sync('status',{id:o.id,from:o.status,status:select.value});
+    save.onclick = () => sync('status',{id:o.id,from:o.status,status:select.value},save);
     list.append(card);
   });
 }
@@ -95,10 +108,20 @@ async function request(path,data) {
   if (!response.ok) throw response;
   return response.json();
 }
-async function sync(action='refresh',data) {
+async function sync(action='refresh',data,button) {
   if (busy && action==='poll') return;
   const current = ++generation;
   busy = true;
+  // Silent polling leaves the live list and any edits in place.
+  if (button) {
+    button.disabled = true;
+    button.setAttribute('aria-busy','true');
+  }
+  const loading = action==='initial' ? $('#loading') : null;
+  const pending = (button || loading) && setTimeout(() => {
+    if (loading) loading.hidden = false;
+    button?.classList.add('skeleton');
+  },150);
   try {
     if (data) await request(action,data);
     if (current !== generation) return;
@@ -121,23 +144,40 @@ async function sync(action='refresh',data) {
     login.reset();
     render();
     if (added) message(t('New order received. Check the delivery area.','ມີຄຳສັ່ງຊື້ໃໝ່. ກວດສອບເຂດຈັດສົ່ງ.'));
-    else if (action==='status') message(t('Status saved.','ບັນທຶກສະຖານະແລ້ວ.'));
+    else if (action==='status') savedMessage();
     else message();
   } catch (e) {
     if (current !== generation) return;
+    if (action==='initial') signedIn(false);
     if (e.status===401) {
       signedIn(false);
       if (action!=='initial') message(action==='login' ? t('Incorrect access code.','ລະຫັດບໍ່ຖືກຕ້ອງ.') : t('Please sign in again.','ກະລຸນາເຂົ້າລະບົບອີກຄັ້ງ.'),true);
     } else if (e.status===409) message(t('Status changed elsewhere. Refresh to check.','ສະຖານະປ່ຽນແລ້ວ. ກະລຸນາໂຫຼດຄືນ.'),true);
     else message(t('Could not sync. Check the server and refresh.','ບໍ່ສາມາດອັບເດດ. ກວດສອບເຊີບເວີ ແລ້ວໂຫຼດຄືນ.'),true);
   } finally {
+    clearTimeout(pending);
+    if (loading) loading.hidden = true;
+    if (button) {
+      button.classList.remove('skeleton');
+      button.removeAttribute('aria-busy');
+      button.disabled = false;
+    }
     if (current===generation) busy = false;
   }
 }
-login.onsubmit = event => {event.preventDefault();sync('login',{code:login.elements.code.value.trim()});};
-$('#switch').onclick = () => {lang = t('lo','en');translate();};
+login.onsubmit = event => {
+  event.preventDefault();
+  sync('login',{code:login.elements.code.value.trim()},login.querySelector('button'));
+};
+document.querySelectorAll('.languages button').forEach(button => {
+  button.onclick = () => {
+    if (lang === button.lang) return;
+    lang = button.lang;
+    translate();
+  };
+});
 $('#logout').onclick = () => {signedIn(false);sync('logout',{});};
-$('#refresh').onclick = () => sync();
+$('#refresh').onclick = () => sync('refresh',null,$('#refresh'));
 $('#clear').onclick = () => {search.value=day.value=filter.value='';render();};
 search.oninput = day.onchange = filter.onchange = render;
 translate();

@@ -14,12 +14,22 @@
   <header><div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/melo.svg" alt="">Melo</a>
     <div class="actions">
-      <button id="switch" data-en="ພາສາລາວ">English</button>
+      <div class="languages" role="group" aria-label="Language / ພາສາ">
+        <button lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button lang="lo" aria-pressed="true" aria-label="ພາສາລາວ">ລາວ</button>
+      </div>
       <button id="logout" hidden data-en="Sign out">ອອກຈາກລະບົບ</button>
     </div>
   </div></header>
   <main class="wrap">
-    <form id="login" class="panel">
+    <div id="loading" hidden role="status">
+      <span class="sr-only" data-en="Loading orders">ກຳລັງໂຫຼດລາຍການ</span>
+      <div class="panel" aria-hidden="true">
+        <div class="skeleton"></div><div class="skeleton"></div>
+        <div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </div>
+    <form id="login" class="panel" hidden>
       <img src="/assets/melo.svg" width="48" alt="">
       <h1 data-en="Manage deliveries">ຈັດການການຈັດສົ່ງ</h1>
       <p data-en="Luang Prabang · Staff only">ຫຼວງພະບາງ · ສຳລັບພະນັກງານ</p>

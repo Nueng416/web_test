@@ -17,7 +17,6 @@
     <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l1.3 12A2 2 0 0 1 18.4 21H5.6a2 2 0 0 1-1.9-2L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="water" viewBox="0 0 32 32"><path d="M15 4C10 11 5 16 5 21a10 10 0 0 0 20 0c0-2-1-4-2-6M15 4l3.5 5M10 21a5 5 0 0 0 5 5"/><path d="m25 2 1.4 4.5L31 8l-4.6 1.5L25 14l-1.5-4.5L19 8l4.5-1.5Z"/></symbol>
     <symbol id="truck" viewBox="0 0 32 32"><path d="M4 9V7h15v16H12m-7 0H3v-5m16-7h6l5 7v5h-2m-7 0h-2M1 12h9m-7 3h4m16-4v7h7"/><circle cx="8.5" cy="24" r="3.3"/><circle cx="24.5" cy="24" r="3.3"/></symbol>
     <symbol id="bottle" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="4" rx="1"/><path d="M13 6v2c0 2-6.5 2-6.5 7v12c0 2 1 3 3 3h13c2 0 3-1 3-3V15c0-5-6.5-5-6.5-7V6M7 15h18M7 26h18"/><path d="M18.5 21.5a2.5 2.5 0 1 1-5 0c0-1 2.5-4 2.5-4s2.5 3 2.5 4Z"/></symbol>
@@ -35,18 +34,12 @@
         <a href="#how" data-lo="ວິທີສັ່ງຊື້">How it works</a>
         <a href="#pricing" data-lo="ລາຄາ">Pricing</a>
         <a href="#faq" data-lo="ຄຳຖາມທີ່ພົບເລື້ອຍ">FAQ</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
       <div class="actions">
-        <div class="language">
-          <button id="lang" aria-expanded="false" aria-controls="languages" aria-label="Language / ພາສາ">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-            <span data-lo="ລາວ">EN</span>
-            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div id="languages" hidden>
-            <button lang="en" aria-pressed="true">English</button>
-            <button lang="lo" aria-pressed="false">ພາສາລາວ</button>
-          </div>
+        <div class="languages" role="group" aria-label="Language / ພາສາ">
+          <button lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button lang="lo" aria-pressed="false" aria-label="ພາສາລາວ">ລາວ</button>
         </div>
         <button class="btn primary small" data-order="1"><svg><use href="#bag"/></svg><span data-lo="ສັ່ງຊື້ເລີຍ">Order now</span></button>
         <button id="menu" aria-label="Menu / ເມນູ" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -56,13 +49,16 @@
 
   <main>
     <section id="home" class="hero">
+      <div class="hero-art" aria-hidden="true"></div>
       <div class="wrap">
         <div class="copy">
           <div class="location"><svg><use href="#pin"/></svg><span data-lo="ຫຼວງພະບາງ · ສະເພາະບາງເຂດ">Luang Prabang · Selected areas</span></div>
           <h1><span data-lo="ນ້ຳດື່ມບໍລິສຸດ">Pure water.</span> <strong data-lo="ສົ່ງເຖິງບ້ານ">Delivered.</strong></h1>
           <p data-lo="ນ້ຳດື່ມສະອາດ ໃນຖັງ 20 ລິດທີ່ໃຊ້ຄືນໄດ້ ສົ່ງກົງເຖິງບ້ານ ຫຼື ຫ້ອງການຂອງທ່ານ.">Fresh, purified water in reusable 20L bottles, delivered straight to your home or office.</p>
           <div class="hero-actions">
-            <button class="btn primary" data-order="1"><span data-lo="ສັ່ງນ້ຳດື່ມ">Order water</span><svg><use href="#arrow"/></svg></button>
+            <span class="magnet">
+              <button class="btn primary" data-order="1"><span data-lo="ສັ່ງນ້ຳດື່ມ">Order water</span><svg><use href="#arrow"/></svg></button>
+            </span>
             <a class="btn secondary" href="#how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke="none" fill="currentColor" d="M9.5 7.6v8.8l7-4.4Z"/></svg><span data-lo="ວິທີສັ່ງຊື້">How it works</span></a>
           </div>
           <a class="trust" href="#reviews">
@@ -73,7 +69,7 @@
       </div>
     </section>
 
-    <section class="features wrap" id="why">
+    <section class="features wrap reveal" id="why">
       <div><i><svg><use href="#water"/></svg></i><div><h3 data-lo="ນ້ຳດື່ມບໍລິສຸດ">Purified water</h3><p data-lo="ຜ່ານການກອງຫຼາຍຂັ້ນຕອນ">Multi-stage filtration</p></div></div>
       <div><i><svg><use href="#truck"/></svg></i><div><h3 data-lo="ຈັດສົ່ງຟຣີ">Free delivery</h3><p data-lo="ສະເພາະບາງເຂດ">Selected areas only</p></div></div>
       <div><i><svg><use href="#bottle"/></svg></i><div><h3 data-lo="ຖັງ 20 ລິດ">20L bottles</h3><p data-lo="ສຳລັບບ້ານ ແລະ ຫ້ອງການ">For home &amp; office</p></div></div>
@@ -81,7 +77,9 @@
     </section>
 
     <section class="benefits wrap block reveal">
-      <img src="assets/truck-luang-prabang.webp" width="640" height="640" alt="Melo water delivery truck in Luang Prabang" data-alt="ລົດສົ່ງນ້ຳ Melo ໃນຫຼວງພະບາງ" loading="lazy">
+      <div class="delivery-photo">
+        <img src="assets/truck-luang-prabang.webp" width="640" height="640" alt="Melo water delivery truck in Luang Prabang" data-alt="ລົດສົ່ງນ້ຳ Melo ໃນຫຼວງພະບາງ" loading="lazy">
+      </div>
       <div>
         <div class="kicker" data-lo="ເປັນຫຍັງຕ້ອງ Melo">Why Melo</div>
         <h2 data-lo="ໃຫ້ພວກເຮົາຍົກຖັງນ້ຳແທນທ່ານ">Leave the heavy lifting to us.</h2>
@@ -181,8 +179,8 @@
       <p id="error" role="alert"></p>
       <button class="btn primary" type="submit" data-lo="ສົ່ງຄຳຂໍຈັດສົ່ງ">Request delivery</button>
     </form>
-    <div id="receipt" hidden class="center">
-      <i><svg><use href="#check"/></svg></i>
+    <div id="receipt" hidden class="center" role="status">
+      <i class="success-mark" aria-hidden="true"></i>
       <h3></h3><p></p><b></b>
       <button class="btn primary" data-lo="ສຳເລັດ">Done</button>
     </div>

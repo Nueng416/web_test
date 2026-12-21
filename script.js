@@ -3,8 +3,6 @@ const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const nav = $('#nav');
 const menu = $('#menu');
-const langButton = $('#lang');
-const languages = $('#languages');
 const dialog = $('dialog');
 const form = $('form');
 const receipt = $('#receipt');
@@ -22,45 +20,119 @@ function showMenu(open) {
   menu.setAttribute('aria-expanded', open);
   nav.classList.toggle('open', open);
 }
-function showLanguages(open) {
-  langButton.setAttribute('aria-expanded', open);
-  languages.hidden = !open;
-}
 menu.onclick = () => showMenu(!nav.classList.contains('open'));
-langButton.onclick = () => showLanguages(languages.hidden);
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) showMenu(false);
-  if (!langButton.contains(event.target)) showLanguages(false);
+  if (nav.classList.contains('open') && !menu.contains(event.target)) showMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (!languages.hidden) { showLanguages(false); langButton.focus(); }
-  if (nav.classList.contains('open')) { showMenu(false); menu.focus(); }
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
+  }
 });
 
-const sections = [...all('nav a')].map(a => [a, $(a.hash)]);
-function highlightNav() {
-  const active = sections.filter(([,section]) => section.getBoundingClientRect().top <= innerHeight * .32).pop() || sections[0];
-  for (const [link] of sections) {
-    if (link === active[0]) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+const photo = $('.delivery-photo');
+const truck = photo.querySelector('img');
+function finishPhoto() { photo.classList.remove('skeleton'); }
+if (!truck.complete) {
+  photo.classList.add('skeleton');
+  truck.addEventListener('load', finishPhoto, {once:true});
+  truck.addEventListener('error', finishPhoto, {once:true});
+}
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const art = $('.hero-art');
+const indicator = $('.nav-indicator');
+const sections = [...all('nav a')].map(link => ({link, section:$(link.hash)}));
+let currentSection;
+let viewportFrame;
+let lastDepth;
+
+// Measure only when layout changes. Scroll frames use cached document offsets.
+function measureSections() {
+  for (const item of sections) {
+    item.top = item.section.offsetTop;
+    item.center = item.link.offsetLeft + (item.link.offsetWidth - indicator.offsetWidth) / 2;
+  }
+  currentSection = null;
+  scheduleViewport();
+}
+function updateViewport() {
+  viewportFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const marker = y + innerHeight * .32;
+  const active = sections.findLast(item => item.top <= marker) || sections[0];
+  if (active !== currentSection) {
+    for (const item of sections) {
+      if (item === active) item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    }
+    indicator.style.transform = 'translateX(' + active.center + 'px)';
+    currentSection = active;
+  }
+  const depth = reduced.matches ? 0 : Math.min(24, y * .045);
+  if (depth !== lastDepth) {
+    art.style.transform = depth ? 'translate3d(0,' + depth + 'px,0)' : '';
+    lastDepth = depth;
   }
 }
-window.addEventListener('scroll', highlightNav, {passive:true});
-window.addEventListener('resize', highlightNav);
+function scheduleViewport() {
+  if (!viewportFrame) viewportFrame = requestAnimationFrame(updateViewport);
+}
+window.addEventListener('scroll', scheduleViewport, {passive:true});
+window.addEventListener('resize', measureSections);
+reduced.addEventListener('change', scheduleViewport);
+if ('ResizeObserver' in window) {
+  const layout = new ResizeObserver(measureSections);
+  layout.observe(nav);
+  layout.observe($('main'));
+}
+
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.remove('pending');
-      observer.unobserve(entry.target);
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.remove('pending');
     }
-  }, {rootMargin:'0px 0px 60px'});
-  all('.reveal').forEach(section => {
-    if (section.getBoundingClientRect().top > innerHeight) section.classList.add('pending');
+  }, {rootMargin:'0px 0px 16px'});
+  const belowFold = [...all('.reveal')].filter(section => section.getBoundingClientRect().top >= innerHeight);
+  for (const section of belowFold) {
+    section.classList.add('pending');
     observer.observe(section);
-  });
+  }
 }
+
+// Track the fixed wrapper so moving the button never changes the measured center.
+const magnet = $('.magnet');
+const heroButton = magnet.querySelector('button');
+const canPull = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let pullFrame;
+let pointer;
+function resetPull() {
+  cancelAnimationFrame(pullFrame);
+  pullFrame = 0;
+  heroButton.style.removeProperty('--pull-x');
+  heroButton.style.removeProperty('--pull-y');
+}
+function updatePull() {
+  pullFrame = 0;
+  const box = magnet.getBoundingClientRect();
+  const dx = pointer.clientX - box.left - box.width / 2;
+  const dy = pointer.clientY - box.top - box.height / 2;
+  const weight = Math.min(.1, 5 / Math.max(1, Math.hypot(dx,dy)));
+  heroButton.style.setProperty('--pull-x', dx * weight + 'px');
+  heroButton.style.setProperty('--pull-y', dy * weight + 'px');
+}
+magnet.addEventListener('pointermove', event => {
+  if (!canPull.matches || event.pointerType === 'touch') return;
+  pointer = event;
+  if (!pullFrame) pullFrame = requestAnimationFrame(updatePull);
+}, {passive:true});
+magnet.addEventListener('pointerleave', resetPull);
+magnet.addEventListener('pointercancel', resetPull);
+canPull.addEventListener('change', resetPull);
+window.addEventListener('blur', resetPull);
 
 const messages = {
   village: ['Enter your village or area in Luang Prabang.', 'ກະລຸນາໃສ່ຊື່ບ້ານ ຫຼື ເຂດໃນຫຼວງພະບາງ.'],
@@ -85,7 +157,7 @@ function translate(next) {
     el.dataset.english ??= el[key];
     el[key] = t(el.dataset.english,el.dataset[key]);
   }
-  all('#languages button').forEach(button => button.setAttribute('aria-pressed',button.lang === lang));
+  all('.languages button').forEach(button => button.setAttribute('aria-pressed',button.lang === lang));
   all('.prices article').forEach(card => {
     card.querySelector('strong').textContent = price(Melo.unitPrice(Number(card.querySelector('button').dataset.order)));
   });
@@ -93,13 +165,13 @@ function translate(next) {
     ? t('Demo only. Orders are saved on this computer. No deliveries will be made.', 'ລະບົບສາທິດ. ບັນທຶກຄຳສັ່ງຊື້ໃນເຄື່ອງນີ້ ແລະ ບໍ່ມີການຈັດສົ່ງຈິງ.')
     : t('Preview only. Orders will not be sent or saved.', 'ໂໝດຕົວຢ່າງ. ຄຳສັ່ງຊື້ຈະບໍ່ຖືກສົ່ງ ຫຼື ບັນທຶກ.');
   if (!localServer) submit.textContent = t('Preview order','ເບິ່ງຕົວຢ່າງຄຳສັ່ງຊື້');
-  highlightNav();
+  measureSections();
 }
-all('#languages button').forEach(button => {
+all('.languages button').forEach(button => {
   button.onclick = () => {
+    if (button.lang === lang) return;
     translate(button.lang);
     try { localStorage.setItem('melo-lang',lang); } catch {}
-    langButton.focus();
   };
 });
 let savedLanguage;
@@ -189,6 +261,9 @@ form.onsubmit = async event => {
   const controls = [...all('dialog button, dialog input, dialog textarea')];
   controls.forEach(control => control.disabled = true);
   dialog.oncancel = e => e.preventDefault();
+  // Keep fast saves instantaneous. Slow saves get a same-size placeholder.
+  form.setAttribute('aria-busy','true');
+  const pending = setTimeout(() => submit.classList.add('skeleton'), 150);
   const backdrop = dialog.onclick;
   dialog.onclick = null;
   try {
@@ -213,6 +288,9 @@ form.onsubmit = async event => {
   } catch {
     $('#error').textContent = t(...messages.failed);
   } finally {
+    clearTimeout(pending);
+    submit.classList.remove('skeleton');
+    form.removeAttribute('aria-busy');
     controls.forEach(control => control.disabled = false);
     dialog.oncancel = null;
     dialog.onclick = backdrop;
